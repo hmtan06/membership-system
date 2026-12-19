@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Membership</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="member-header">
+    <a class="brand" href="index.html">Member<span>Hub</span></a>
+    <div class="header-actions">
+      <span id="headerName"></span>
+      <button id="logoutButton" class="button button-light">Log out</button>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="member-hero">
+      <div>
+        <p class="eyebrow light">YOUR MEMBERSHIP</p>
+        <h1 id="welcomeName">Welcome</h1>
+        <p>Thanks for being part of our membership programme.</p>
+      </div>
+      <div class="tier-box">
+        <span>MEMBERSHIP TIER</span>
+        <strong id="memberTier">BRONZE</strong>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="summary-card">
+        <span>AVAILABLE POINTS</span>
+        <strong id="memberPoints">0</strong>
+        <small>Earn points when you visit.</small>
+      </article>
+      <article class="summary-card">
+        <span>MEMBER ID</span>
+        <strong id="memberId">—</strong>
+        <small>Your membership number.</small>
+      </article>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">YOUR BENEFITS</p>
+      <h2>Available vouchers</h2>
+      <p class="muted">These are the active vouchers you can use with your account.</p>
+      <div id="voucherList" class="voucher-grid"></div>
+    </section>
+
+    <section class="section">
+      <p class="eyebrow">YOUR ACCOUNT</p>
+      <h2>My details</h2>
+      <div class="details-card">
+        <div><span>Name</span><strong id="detailName">—</strong></div>
+        <div><span>Email</span><strong id="detailEmail">—</strong></div>
+        <div><span>Phone</span><strong id="detailPhone">—</strong></div>
+        <div><span>Age</span><strong id="detailAge">—</strong></div>
+      </div>
+    </section>
+    <p class="hint">You can only see your own membership information on this page.</p>
+  </main>
+
+  <script src="../assets/js/database.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/member.js"></script>
+</body>
+</html>
