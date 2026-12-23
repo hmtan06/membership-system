@@ -7,6 +7,7 @@ const Auth = {
     if (error) return null;
     return user;
   },
+<<<<<<< HEAD
 
   async requireRole(role) {
     const user = await this.currentUser();
@@ -25,6 +26,14 @@ const Auth = {
       }
       return user;
     }
+=======
+  async requireRole(role) {
+    // Supabase Auth is for member accounts only. Managers use the separate
+    // username/password portal backed by Netlify Functions.
+    if (role === "manager") throw new Error("Use the manager username/password portal.");
+    const user = await this.currentUser();
+    if (!user) { window.location.href = "login.html"; return null; }
+>>>>>>> 7251fae (1)
     return user;
   },
 
@@ -50,21 +59,54 @@ const Auth = {
   bindMemberLogin() {
     const form = document.getElementById("memberLoginForm");
     const message = document.getElementById("loginMessage");
+<<<<<<< HEAD
+=======
+    const submitButton = form.querySelector('button[type="submit"]');
+
+>>>>>>> 7251fae (1)
     form.addEventListener("submit", async event => {
       event.preventDefault();
       const email = document.getElementById("email").value.trim().toLowerCase();
       const password = document.getElementById("password").value;
+<<<<<<< HEAD
       const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
       if (error) { message.textContent = "Email or password is incorrect."; message.className = "message error"; return; }
       window.location.href = "index.html";
+=======
+
+      message.textContent = "";
+      submitButton.disabled = true;
+
+      try {
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        window.location.href = "index.html";
+      } catch (error) {
+        console.error("Member login error:", error);
+        message.textContent = error.message === "Email not confirmed"
+          ? "Please confirm your email address using the link sent to your inbox before logging in."
+          : "Email or password is incorrect. Please check your details and try again.";
+        message.className = "message error";
+      } finally {
+        submitButton.disabled = false;
+      }
+>>>>>>> 7251fae (1)
     });
   },
 
   bindMemberRegister() {
     const form = document.getElementById("memberRegisterForm");
     const message = document.getElementById("registerMessage");
+<<<<<<< HEAD
     form.addEventListener("submit", async event => {
       event.preventDefault();
+=======
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+>>>>>>> 7251fae (1)
       const name = document.getElementById("name").value.trim();
       const email = document.getElementById("email").value.trim().toLowerCase();
       const phone = document.getElementById("phone").value.trim();
@@ -72,6 +114,7 @@ const Auth = {
       const age = Number(ageInput);
       const password = document.getElementById("password").value;
       const confirmPassword = document.getElementById("confirmPassword").value;
+<<<<<<< HEAD
       if (ageInput === "" || !Number.isInteger(age) || age < 0 || age > 150) { message.textContent = "Please enter a valid age from 0 to 150."; message.className = "message error"; return; }
       if (password.length < 8 || password !== confirmPassword) { message.textContent = password.length < 8 ? "Password must contain at least 8 characters." : "Passwords do not match."; message.className = "message error"; return; }
       const { data, error } = await supabaseClient.auth.signUp({
@@ -102,6 +145,158 @@ const Auth = {
       message.className = error ? "message error" : "message success";
     });
   },
+=======
+
+      if (!name || !email || !phone) {
+        message.textContent = "Please complete all required fields.";
+        message.className = "message error";
+        return;
+      }
+      if (ageInput === "" || !Number.isInteger(age) || age < 0 || age > 150) {
+        message.textContent = "Please enter a valid age from 0 to 150.";
+        message.className = "message error";
+        return;
+      }
+      if (password.length < 8 || password !== confirmPassword) {
+        message.textContent = password.length < 8
+          ? "Password must contain at least 8 characters."
+          : "Passwords do not match.";
+        message.className = "message error";
+        return;
+      }
+
+      submitButton.disabled = true;
+      message.textContent = "Creating your membership account...";
+      message.className = "message";
+
+      try {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: { data: { full_name: name, phone, age } }
+        });
+
+        if (error) throw error;
+
+        // With Supabase Email Confirmations disabled, signup returns a session
+        // and the database trigger creates the profile and points account.
+        if (!data.session) {
+          message.textContent =
+            "Your account was created, but automatic login is not enabled. In Supabase, turn OFF Authentication > Sign In / Providers > Email > Confirm email, then try registering again.";
+          message.className = "message error";
+          return;
+        }
+
+        window.location.href = "index.html";
+      } catch (error) {
+        console.error("Member registration error:", error);
+        message.textContent = error.message || "Registration failed. Please try again.";
+        message.className = "message error";
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  },
+
+bindMemberForgotPassword() {
+  const form = document.getElementById("memberForgotPasswordForm");
+  const message = document.getElementById("forgotPasswordMessage");
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value
+      .trim()
+      .toLowerCase();
+
+    const newPassword = document.getElementById("newPassword").value;
+
+    if (!email) {
+      message.textContent = "Please enter your registered email.";
+      message.className = "message error";
+      return;
+    }
+
+    if (newPassword.length < 8) {
+      message.textContent = "Password must contain at least 8 characters.";
+      message.className = "message error";
+      return;
+    }
+
+    submitButton.disabled = true;
+
+    try {
+      // Check whether the member has a valid recovery session.
+      const { data: { session }, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      // No recovery session: send a verification email.
+      if (!session) {
+        const resetUrl = new URL(
+          "forgot-password.html",
+          window.location.href
+        ).toString();
+
+        const { error } =
+          await supabaseClient.auth.resetPasswordForEmail(email, {
+            redirectTo: resetUrl
+          });
+
+        if (error) throw error;
+
+        message.textContent =
+          "If this email is registered, a recovery link has been sent. Please check your inbox and open the link before submitting your new password.";
+
+        message.className = "message success";
+        return;
+      }
+
+      // Verify that the recovery session belongs to the entered email.
+      if (session.user.email?.toLowerCase() !== email) {
+        message.textContent =
+          "The email does not match the verified account.";
+
+        message.className = "message error";
+        return;
+      }
+
+      // Update the password after email verification.
+      const { error } = await supabaseClient.auth.updateUser({
+        password: newPassword
+      });
+
+      if (error) throw error;
+
+      alert("Password changed successfully! Please log in again.");
+
+      await supabaseClient.auth.signOut();
+
+      window.location.href = "login.html";
+
+      form.reset();
+
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 1500);
+
+    } catch (error) {
+      console.error("Password reset error:", error);
+
+      message.textContent =
+        error.message || "Unable to reset password. Please try again.";
+
+      message.className = "message error";
+
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+},
+
+>>>>>>> 7251fae (1)
 
   bindMemberPasswordUpdate() {
     const form = document.getElementById("memberPasswordUpdateForm");
@@ -118,6 +313,7 @@ const Auth = {
     });
   },
 
+<<<<<<< HEAD
   bindManagerLogin() {
     const form = document.getElementById("managerLoginForm");
     const message = document.getElementById("loginMessage");
@@ -133,5 +329,8 @@ const Auth = {
       window.location.href = "index.html";
     });
   }
+=======
+
+>>>>>>> 7251fae (1)
 };
 
