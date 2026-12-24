@@ -43,6 +43,26 @@ async function rest(path, options = {}) {
 async function rpc(name, body) {
   return rest(`rpc/${name}`, { method: "POST", body: JSON.stringify(body) });
 }
+async function storageRequest(path, options = {}) {
+  const { url, key } = config();
+  const response = await fetch(`${url}/storage/v1/${path}`, {
+    ...options,
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      ...(options.headers || {})
+    }
+  });
+  const text = await response.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+  if (!response.ok) throw new Error(data?.message || data?.error || `Storage request failed (${response.status}).`);
+  return data;
+}
+function menuImagePublicUrl(path) {
+  const { url } = config();
+  return `${url}/storage/v1/object/public/menu-images/${path.split('/').map(encodeURIComponent).join('/')}`;
+}
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed." });
   if (!validToken(event)) return json(401, { error: "Manager session expired. Please log in again." });
@@ -110,6 +130,59 @@ exports.handler = async (event) => {
           p_user_id: body.userId, p_delta: body.delta, p_reason: String(body.reason).trim()
         });
         return json(200, { result });
+      }
+      case "menu-list": {
+        const items = await rest("menu_items?select=id,name,description,category,price,image_url,is_available,sort_order,created_at,updated_at&order=sort_order.asc,created_at.desc");
+        return json(200, { items });
+      }
+      case "save-menu-item": {
+        const name = String(body.name || "").trim();
+        const description = String(body.description || "").trim();
+        const category = String(body.category || "").trim();
+        const price = Number(body.price);
+        const sortOrder = Number(body.sortOrder ?? 0);
+        const imageUrl = body.imageUrl ? String(body.imageUrl) : null;
+        if (!name || name.length > 100 || !category || category.length > 50 ||
+            !Number.isFinite(price) || price < 0 || !Number.isInteger(sortOrder) ||
+            description.length > 500 || (imageUrl && !imageUrl.startsWith(`${config().url}/storage/v1/object/public/menu-images/`))) {
+          return json(400, { error: "Check the menu item details and image." });
+        }
+        const record = {
+          name, description, category, price: Number(price.toFixed(2)),
+          image_url: imageUrl, is_available: body.isAvailable !== false,
+          sort_order: sortOrder, updated_at: new Date().toISOString()
+        };
+        const isUpdate = Boolean(body.id);
+        const saved = await rest(isUpdate
+          ? `menu_items?id=eq.${encodeURIComponent(body.id)}`
+          : "menu_items", {
+            method: isUpdate ? "PATCH" : "POST",
+            headers: { Prefer: "return=representation" },
+            body: JSON.stringify(record)
+          });
+        return json(200, { item: saved?.[0] || null });
+      }
+      case "delete-menu-item": {
+        if (!body.id) return json(400, { error: "Menu item ID is required." });
+        await rest(`menu_items?id=eq.${encodeURIComponent(body.id)}`, { method: "DELETE" });
+        return json(200, { success: true });
+      }
+      case "upload-menu-image": {
+        const match = String(body.dataUrl || "").match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+        if (!match) return json(400, { error: "Choose a JPG, PNG or WEBP image." });
+        const mimeType = match[1];
+        const bytes = Buffer.from(match[2], "base64");
+        if (!bytes.length || bytes.length > 3.5 * 1024 * 1024) {
+          return json(400, { error: "Image must be smaller than 3.5 MB." });
+        }
+        const extension = mimeType === "image/jpeg" ? "jpg" : mimeType.split('/')[1];
+        const objectPath = `menu/${crypto.randomUUID()}.${extension}`;
+        await storageRequest(`object/menu-images/${objectPath}`, {
+          method: "POST",
+          headers: { "Content-Type": mimeType, "x-upsert": "false" },
+          body: bytes
+        });
+        return json(200, { imageUrl: menuImagePublicUrl(objectPath) });
       }
       default:
         return json(400, { error: "Unknown manager action." });

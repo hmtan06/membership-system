@@ -7,33 +7,12 @@ const Auth = {
     if (error) return null;
     return user;
   },
-<<<<<<< HEAD
-
-  async requireRole(role) {
-    const user = await this.currentUser();
-    if (!user) {
-      window.location.href = role === "manager" ? "login.html" : "login.html";
-      return null;
-    }
-    if (role === "manager") {
-      const { data, error } = await supabaseClient.from("manager_roles")
-        .select("user_id,is_active").eq("user_id", user.id).eq("is_active", true).maybeSingle();
-      if (error || !data) {
-        alert("This account is not authorised as a store manager.");
-        await supabaseClient.auth.signOut();
-        window.location.href = "login.html";
-        return null;
-      }
-      return user;
-    }
-=======
   async requireRole(role) {
     // Supabase Auth is for member accounts only. Managers use the separate
     // username/password portal backed by Netlify Functions.
     if (role === "manager") throw new Error("Use the manager username/password portal.");
     const user = await this.currentUser();
     if (!user) { window.location.href = "login.html"; return null; }
->>>>>>> 7251fae (1)
     return user;
   },
 
@@ -59,20 +38,12 @@ const Auth = {
   bindMemberLogin() {
     const form = document.getElementById("memberLoginForm");
     const message = document.getElementById("loginMessage");
-<<<<<<< HEAD
-=======
     const submitButton = form.querySelector('button[type="submit"]');
 
->>>>>>> 7251fae (1)
     form.addEventListener("submit", async event => {
       event.preventDefault();
       const email = document.getElementById("email").value.trim().toLowerCase();
       const password = document.getElementById("password").value;
-<<<<<<< HEAD
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if (error) { message.textContent = "Email or password is incorrect."; message.className = "message error"; return; }
-      window.location.href = "index.html";
-=======
 
       message.textContent = "";
       submitButton.disabled = true;
@@ -90,23 +61,17 @@ const Auth = {
       } finally {
         submitButton.disabled = false;
       }
->>>>>>> 7251fae (1)
     });
   },
 
   bindMemberRegister() {
     const form = document.getElementById("memberRegisterForm");
     const message = document.getElementById("registerMessage");
-<<<<<<< HEAD
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-=======
     const submitButton = form.querySelector('button[type="submit"]');
 
     form.addEventListener("submit", async event => {
       event.preventDefault();
 
->>>>>>> 7251fae (1)
       const name = document.getElementById("name").value.trim();
       const email = document.getElementById("email").value.trim().toLowerCase();
       const phone = document.getElementById("phone").value.trim();
@@ -114,38 +79,6 @@ const Auth = {
       const age = Number(ageInput);
       const password = document.getElementById("password").value;
       const confirmPassword = document.getElementById("confirmPassword").value;
-<<<<<<< HEAD
-      if (ageInput === "" || !Number.isInteger(age) || age < 0 || age > 150) { message.textContent = "Please enter a valid age from 0 to 150."; message.className = "message error"; return; }
-      if (password.length < 8 || password !== confirmPassword) { message.textContent = password.length < 8 ? "Password must contain at least 8 characters." : "Passwords do not match."; message.className = "message error"; return; }
-      const { data, error } = await supabaseClient.auth.signUp({
-        email, password,
-        options: { data: { full_name: name, phone, age } }
-      });
-      if (error) { message.textContent = error.message; message.className = "message error"; return; }
-      if (!data.session) {
-        message.textContent = "Registration received. Please check your email to confirm your account, then sign in.";
-        message.className = "message success";
-        form.reset();
-        return;
-      }
-      window.location.href = "index.html";
-    });
-  },
-
-  bindMemberForgotPassword() {
-    const form = document.getElementById("memberForgotPasswordForm");
-    const message = document.getElementById("forgotPasswordMessage");
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      const email = document.getElementById("email").value.trim().toLowerCase();
-      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}${window.location.pathname.replace("forgot-password.html", "reset-password.html")}`
-      });
-      message.textContent = error ? error.message : "If this email is registered, a password reset link has been sent.";
-      message.className = error ? "message error" : "message success";
-    });
-  },
-=======
 
       if (!name || !email || !phone) {
         message.textContent = "Please complete all required fields.";
@@ -296,7 +229,6 @@ bindMemberForgotPassword() {
   });
 },
 
->>>>>>> 7251fae (1)
 
   bindMemberPasswordUpdate() {
     const form = document.getElementById("memberPasswordUpdateForm");
@@ -313,24 +245,6 @@ bindMemberForgotPassword() {
     });
   },
 
-<<<<<<< HEAD
-  bindManagerLogin() {
-    const form = document.getElementById("managerLoginForm");
-    const message = document.getElementById("loginMessage");
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      const email = document.getElementById("email").value.trim().toLowerCase();
-      const password = document.getElementById("password").value;
-      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if (error) { message.textContent = "Email or password is incorrect."; message.className = "message error"; return; }
-      const { data: { user } } = await supabaseClient.auth.getUser();
-      const { data: role } = await supabaseClient.from("manager_roles").select("is_active").eq("user_id", user.id).eq("is_active", true).maybeSingle();
-      if (!role) { await supabaseClient.auth.signOut(); message.textContent = "This account is not authorised as a manager."; message.className = "message error"; return; }
-      window.location.href = "index.html";
-    });
-  }
-=======
 
->>>>>>> 7251fae (1)
 };
 

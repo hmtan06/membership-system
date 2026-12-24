@@ -1,0 +1,56 @@
+{
+  "name": "memberhub",
+  "version": "1.0.0",
+  "description": "MemberHub membership, loyalty and bistro management system",
+  "main": "desktop/main.js",
+  "author": "MemberHub",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "start:web": "netlify dev",
+    "dist:win": "electron-builder --win nsis portable",
+    "dist:dir": "electron-builder --dir",
+    "check": "node --check desktop/main.js && node --check desktop/local-server.js && node --check netlify/functions/manager-login.js && node --check netlify/functions/manager-api.js"
+  },
+  "dependencies": {
+    "dotenv": "16.4.7",
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "electron": "35.1.5",
+    "electron-builder": "26.0.12",
+    "netlify-cli": "20.1.1"
+  },
+  "build": {
+    "appId": "com.memberhub.desktop",
+    "productName": "MemberHub",
+    "directories": { "output": "release" },
+    "files": [
+      "index.html",
+      "member/**/*",
+      "manager/**/*",
+      "menu/**/*",
+      "assets/**/*",
+      "netlify/functions/**/*",
+      "desktop/**/*",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/.cache/**/*",
+      "!node_modules/electron/**/*",
+      "!node_modules/electron-builder/**/*",
+      "!node_modules/netlify-cli/**/*"
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "artifactName": "MemberHub-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": { "artifactName": "MemberHub-Portable-${version}.${ext}" }
+  }
+}

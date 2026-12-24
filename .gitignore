@@ -1,2 +1,6 @@
-# Local Netlify folder
-.netlify
+node_modules/
+release/
+.env
+.env.*
+!.env.example
+.DS_Store
