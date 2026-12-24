@@ -757,6 +757,7 @@ td strong {
   background: #e7f6ed;
   color: #17683a;
 }
+<<<<<<< HEAD
 
 
 /* Manager menu tools */
@@ -803,3 +804,5 @@ td strong {
   .public-menu-image { height: 230px; }
   .menu-form-actions { align-items: flex-start; }
 }
+=======
+>>>>>>> f9582caff4823605aaa5d48cba2dca64cc6598a7

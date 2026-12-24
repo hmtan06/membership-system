@@ -62,6 +62,11 @@ IMPORTANT
 - Migration 005_use_manual_age.sql adds a numeric age field and updates the signup trigger to accept ages from 0 to 150. Apply this migration to the connected Supabase project before deploying the updated website.
 - Do not enable public INSERT/UPDATE on manager_roles. Only the project owner should assign managers in SQL Editor.
 - Test in a staging environment before using real customer records.
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> f9582caff4823605aaa5d48cba2dca64cc6598a7
 
 
 LOGIN TROUBLESHOOTING
@@ -131,7 +136,11 @@ NETLIFY SITE SETTINGS
 1. In Netlify, open Site configuration > Environment variables.
 2. Add these variables:
    MANAGER_USERNAME = manager
+<<<<<<< HEAD
    MANAGER_PASSWORD = admin123 (your requested initial password; change it before public launch)
+=======
+   MANAGER_PASSWORD = choose a strong manager password
+>>>>>>> f9582caff4823605aaa5d48cba2dca64cc6598a7
    MANAGER_SESSION_SECRET = a long random secret (at least 32 random characters)
    SUPABASE_URL = https://snfevmqxzwtfuqtayglq.supabase.co
    SUPABASE_SERVICE_ROLE_KEY = the project's service_role/secret key
@@ -146,7 +155,11 @@ NETLIFY SITE SETTINGS
 
 MANAGER ACCESS
 - Manager username is "manager".
+<<<<<<< HEAD
 - Initial manager password requested for this build: "admin123"; it is configured only as the server-side MANAGER_PASSWORD environment variable, not in browser code. Change it before public launch.
+=======
+- Set the manager password in Netlify as MANAGER_PASSWORD.
+>>>>>>> f9582caff4823605aaa5d48cba2dca64cc6598a7
 - Manager login is checked by a server-side Netlify Function, not Supabase Auth.
 - The dashboard calls a token-protected Netlify Function for member lists,
   points, vouchers and redemption reviews. That function uses the Supabase
@@ -175,6 +188,7 @@ contents of:
 This creates two narrowly scoped functions that accept calls only from the
 server-side service_role backend. They preserve atomic points/stock updates.
 Do not grant service_role or the service key to any browser client.
+<<<<<<< HEAD
 
 
 PUBLIC MENU
@@ -182,3 +196,6 @@ PUBLIC MENU
 - Manager dashboard now includes Menu management to add, edit, hide, and delete products, update prices/categories/descriptions, and upload JPG/PNG/WEBP photos (max 3.5 MB).
 - Menu rows live in Supabase public.menu_items. Product photos live in the public menu-images Storage bucket. Public visitors can only read available menu rows; all changes use the protected Netlify manager API.
 - The public menu listens for Supabase Realtime changes, so manager edits appear without a redeploy or manual page refresh.
+=======
+>>>>>>> 7251fae (1)
+>>>>>>> f9582caff4823605aaa5d48cba2dca64cc6598a7

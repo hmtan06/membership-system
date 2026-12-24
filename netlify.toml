@@ -1,3 +1,12 @@
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+# MemberHub is a plain static site (HTML/CSS/vanilla JS) with no build step.
+# Netlify publishes the files in membership-starter/ as they are.
+[build]
+  publish = "membership-starter"
+=======
+>>>>>>> f9582caff4823605aaa5d48cba2dca64cc6598a7
 # MemberHub static website with server-side Netlify Functions.
 [build]
   publish = "."
@@ -5,3 +14,7 @@
 
 [functions]
   node_bundler = "none"
+<<<<<<< HEAD
+=======
+>>>>>>> 7251fae (1)
+>>>>>>> f9582caff4823605aaa5d48cba2dca64cc6598a7

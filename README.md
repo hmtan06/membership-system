@@ -1,3 +1,10 @@
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+# membership-system
+testing
+=======
+>>>>>>> f9582caff4823605aaa5d48cba2dca64cc6598a7
 # MemberHub Membership Website
 
 This project contains a member portal and a separate manager portal.
@@ -38,6 +45,7 @@ For local testing with Netlify Functions installed, run `netlify dev` from this 
 ## Supabase
 
 Run the SQL migration files in `supabase/` in numerical order in the Supabase SQL Editor. The member portal uses Supabase Auth; the manager portal does not use Supabase Auth.
+<<<<<<< HEAD
 
 
 ## Public menu and manager menu tools
@@ -47,3 +55,6 @@ Run the SQL migration files in `supabase/` in numerical order in the Supabase SQ
 - Menu items are stored in the Supabase `public.menu_items` table. Public visitors can read available items only; writes are performed by the authenticated Netlify manager API.
 - Product photos are stored in the public Supabase Storage bucket `menu-images`. The manager API uploads them with the server-side `SUPABASE_SERVICE_ROLE_KEY`; never put that key in browser files.
 - The public menu subscribes to Supabase Realtime and reloads when menu rows change.
+=======
+>>>>>>> 7251fae (1)
+>>>>>>> f9582caff4823605aaa5d48cba2dca64cc6598a7
