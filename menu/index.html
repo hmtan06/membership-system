@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse our food and drinks menu.">
+  <title>Our Menu | MemberHub</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="public-menu-page">
+  <header class="menu-public-header">
+    <a class="brand" href="../index.html">Member<span>Hub</span></a>
+    <nav><a href="../member/login.html">Member login</a><a class="button" href="../member/register.html">Join membership</a></nav>
+  </header>
+  <main class="public-menu-container">
+    <section class="public-menu-hero">
+      <p class="eyebrow">FOOD & DRINKS</p>
+      <h1>Our Menu</h1>
+      <p>Explore our latest selection. Prices and availability are updated by our team.</p>
+    </section>
+    <div id="menuCategoryFilters" class="menu-category-filters" aria-label="Menu categories"></div>
+    <p id="menuLoading" class="menu-state">Loading menu...</p>
+    <div id="publicMenuItems" class="public-menu-grid"></div>
+    <p id="menuEmpty" class="menu-state" hidden>No menu items are available right now. Please check again soon.</p>
+  </main>
+  <footer class="public-menu-footer"><span>MemberHub</span><a href="../member/login.html">Member login</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-config.js"></script>
+  <script src="../assets/js/public-menu.js"></script>
+</body>
+</html>

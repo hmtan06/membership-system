@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Member Registration</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="center-page">
+  <main class="login-card">
+    <a class="back-link" href="login.html">← Back to member login</a>
+    <div class="brand">Member<span>Hub</span></div>
+    <p class="eyebrow">JOIN OUR MEMBERSHIP</p>
+    <h1>Create an account</h1>
+    <p class="muted">Register once to join immediately. No email confirmation is required.</p>
+    <form id="memberRegisterForm" class="form-stack">
+      <label for="name">Full name</label>
+      <input id="name" required maxlength="80" placeholder="Your full name">
+      <label for="email">Email address</label>
+      <input id="email" type="email" required placeholder="you@example.com">
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel" required placeholder="+60">
+      <label for="age">Age</label>
+      <input id="age" type="number" inputmode="numeric" min="0" max="150" step="1" required placeholder="Enter your age">
+      <small class="hint">All ages are welcome. Enter your age as a whole number.</small>
+      <label for="password">Create password</label>
+      <input id="password" type="password" minlength="8" required placeholder="At least 8 characters">
+      <label for="confirmPassword">Confirm password</label>
+      <input id="confirmPassword" type="password" minlength="8" required placeholder="Enter password again">
+      <p id="registerMessage" class="message"></p>
+      <button class="button full-width" type="submit">Create membership account</button>
+    </form>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/supabase-config.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script>Auth.bindMemberRegister();</script>
+</body>
+</html>

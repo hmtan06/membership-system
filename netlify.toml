@@ -1,0 +1,7 @@
+# MemberHub static website with server-side Netlify Functions.
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "none"

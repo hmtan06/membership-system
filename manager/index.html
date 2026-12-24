@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store Manager</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="index.html">Member<span>Hub</span></a>
+    <p class="eyebrow">MANAGEMENT</p>
+    <a href="#overview">▦ &nbsp; Overview</a>
+    <a href="#vouchers">◇ &nbsp; Vouchers</a>
+    <a href="#redemptions">✓ &nbsp; Redemption requests</a>
+    <a href="#members">♙ &nbsp; Members</a>
+    <a href="#menu">☷ &nbsp; Menu management</a>
+    <a href="../menu/" target="_blank" rel="noopener">↗ &nbsp; Public menu</a>
+    <div class="sidebar-user"><strong>Store Manager</strong><small>Administrator</small></div>
+  </aside>
+
+  <main class="manager-main">
+    <header class="manager-header">
+      <div>
+        <p class="eyebrow">STORE MANAGEMENT</p>
+        <h1>Dashboard</h1>
+      </div>
+      <button id="logoutButton" class="button button-light">Log out</button>
+    </header>
+
+    <section id="overview" class="stats-grid">
+      <article class="stat-card"><span>TOTAL MEMBERS</span><strong id="totalMembers">0</strong></article>
+      <article class="stat-card"><span>POINTS IN CIRCULATION</span><strong id="totalPoints">0</strong></article>
+      <article class="stat-card"><span>ACTIVE VOUCHERS</span><strong id="activeVouchers">0</strong></article>
+    </section>
+
+    <section id="vouchers" class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">REWARD MANAGEMENT</p>
+          <h2>Create a voucher</h2>
+          <p class="muted">New active vouchers will appear in members' accounts.</p>
+        </div>
+      </div>
+
+      <form id="voucherForm" class="form-grid">
+        <label>Voucher title
+          <input id="voucherTitle" required maxlength="60" placeholder="e.g. RM10 off your next visit">
+        </label>
+        <label>Description
+          <input id="voucherDescription" required maxlength="120" placeholder="Voucher details">
+        </label>
+        <label>Points required
+          <input id="voucherCost" type="number" min="1" value="1" required>
+        </label>
+        <label>Quantity
+          <input id="voucherQuantity" type="number" min="1" value="100" required>
+        </label>
+        <label>Expiry date
+          <input id="voucherExpiry" type="date" required>
+          <small class="hint">Expiry must be tomorrow or a later date.</small>
+        </label>
+        <div class="form-actions">
+          <button class="button" type="submit">＋ Create voucher</button>
+          <span id="voucherMessage" class="message"></span>
+        </div>
+      </form>
+
+      <h3 class="subheading">Voucher list</h3>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>VOUCHER</th><th>POINTS</th><th>QUANTITY</th><th>EXPIRY</th><th>STATUS</th><th>ACTION</th></tr>
+          </thead>
+          <tbody id="voucherRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="redemptions" class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">MANAGER VERIFICATION</p>
+          <h2>Pending voucher requests</h2>
+          <p class="muted">Check the member and voucher before approving. Points and voucher stock change only after approval.</p>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>MEMBER</th><th>MEMBER ID</th><th>VOUCHER</th><th>POINTS</th><th>REQUESTED AT</th><th>REVIEW</th></tr>
+          </thead>
+          <tbody id="redemptionRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="members" class="panel">
+      <div class="panel-heading heading-row">
+        <div>
+          <p class="eyebrow">CUSTOMER DIRECTORY</p>
+          <h2>Members</h2>
+          <p class="muted">View member details and update points.</p>
+        </div>
+        <input id="memberSearch" class="search-input" placeholder="Search members">
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>MEMBER</th><th>MEMBER ID</th><th>PHONE</th><th>AGE</th><th>POINTS</th><th>TIER</th><th>POINT ACTION</th></tr>
+          </thead>
+          <tbody id="memberRows"></tbody>
+        </table>
+      </div>
+    </section>
+    <section id="menu" class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">PUBLIC MENU MANAGEMENT</p>
+          <h2>Manage your menu</h2>
+          <p class="muted">Add products, update prices and photos, or hide items. Changes publish to the public menu immediately.</p>
+        </div>
+        <a class="button button-light" href="../menu/" target="_blank" rel="noopener">Preview public menu ↗</a>
+      </div>
+
+      <form id="menuItemForm" class="form-grid menu-form">
+        <input id="menuItemId" type="hidden">
+        <label>Product name
+          <input id="menuItemName" maxlength="100" required placeholder="e.g. Classic Mojito">
+        </label>
+        <label>Category
+          <input id="menuItemCategory" maxlength="50" required list="menuCategoryOptions" placeholder="e.g. Cocktails">
+          <datalist id="menuCategoryOptions"><option value="Food"><option value="Beer"><option value="Whisky"><option value="Cocktails"><option value="Mocktails"><option value="Soft Drinks"></datalist>
+        </label>
+        <label>Price (RM)
+          <input id="menuItemPrice" type="number" min="0" step="0.01" required placeholder="18.00">
+        </label>
+        <label>Display order
+          <input id="menuItemOrder" type="number" step="1" value="0" required>
+        </label>
+        <label class="menu-description-field">Description
+          <input id="menuItemDescription" maxlength="500" placeholder="Short product description">
+        </label>
+        <label>Product photo (JPG, PNG or WEBP)
+          <input id="menuItemImage" type="file" accept="image/jpeg,image/png,image/webp">
+          <small class="hint">Maximum 3.5 MB. Leave empty to keep the current photo.</small>
+        </label>
+        <label class="menu-checkbox-label"><input id="menuItemAvailable" type="checkbox" checked> Show this item on the public menu</label>
+        <div class="menu-form-actions">
+          <img id="menuImagePreview" class="menu-image-preview" alt="Selected product preview" hidden>
+          <div class="form-actions">
+            <button class="button" type="submit" id="saveMenuItemButton">＋ Save menu item</button>
+            <button class="button button-light" type="button" id="cancelMenuEditButton" hidden>Cancel edit</button>
+            <span id="menuMessage" class="message"></span>
+          </div>
+        </div>
+      </form>
+
+      <h3 class="subheading">Current menu items</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>ITEM</th><th>CATEGORY</th><th>PRICE</th><th>PUBLIC STATUS</th><th>ACTIONS</th></tr></thead>
+          <tbody id="menuItemRows"><tr><td colspan="5">Loading menu...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="hint">Manager portal: member records are not shown in the member portal.</p>
+  </main>
+
+  <script src="../assets/js/manager.js"></script>
+</body>
+</html>
