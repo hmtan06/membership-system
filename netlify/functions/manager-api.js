@@ -43,10 +43,6 @@ async function rest(path, options = {}) {
 async function rpc(name, body) {
   return rest(`rpc/${name}`, { method: "POST", body: JSON.stringify(body) });
 }
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 5983a4df302ef65dce73ea9e1a08d1109b73818e
 async function storageRequest(path, options = {}) {
   const { url, key } = config();
   const response = await fetch(`${url}/storage/v1/${path}`, {
@@ -67,11 +63,6 @@ function menuImagePublicUrl(path) {
   const { url } = config();
   return `${url}/storage/v1/object/public/menu-images/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
-<<<<<<< HEAD
-=======
-=======
->>>>>>> f9582caff4823605aaa5d48cba2dca64cc6598a7
->>>>>>> 5983a4df302ef65dce73ea9e1a08d1109b73818e
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return json(405, { error: "Method not allowed." });
   if (!validToken(event)) return json(401, { error: "Manager session expired. Please log in again." });
@@ -140,10 +131,6 @@ exports.handler = async (event) => {
         });
         return json(200, { result });
       }
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 5983a4df302ef65dce73ea9e1a08d1109b73818e
       case "menu-list": {
         const items = await rest("menu_items?select=id,name,description,category,price,image_url,is_available,sort_order,created_at,updated_at&order=sort_order.asc,created_at.desc");
         return json(200, { items });
@@ -197,11 +184,6 @@ exports.handler = async (event) => {
         });
         return json(200, { imageUrl: menuImagePublicUrl(objectPath) });
       }
-<<<<<<< HEAD
-=======
-=======
->>>>>>> f9582caff4823605aaa5d48cba2dca64cc6598a7
->>>>>>> 5983a4df302ef65dce73ea9e1a08d1109b73818e
       default:
         return json(400, { error: "Unknown manager action." });
     }
